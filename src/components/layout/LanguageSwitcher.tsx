@@ -55,7 +55,7 @@ function Popup({ current, label, closeLabel, onClose }: { current: Locale; label
   }, []);
 
   /** Same page in another language: swap the first path segment. */
-  const switchTo = (target: Locale) => pathname.replace(/^\/[^/]+/, `/${target}`);
+  const switchTo = (target: Locale) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + pathname.replace(/^\/[^/]+/, `/${target}`);
 
   return (
     <motion.dialog

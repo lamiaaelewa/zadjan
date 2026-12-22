@@ -12,6 +12,9 @@ const saira = Saira_Semi_Condensed({ variable: "--font-saira", subsets: ["latin"
 
 const arabic = Tajawal({ variable: "--font-arabic", subsets: ["arabic", "latin"], weight: ["400", "500", "700"], preload: false });
 
+// Only the languages listed below exist in a static site.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -23,6 +26,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: { default: dict.meta.title, template: `%s | ${dict.meta.siteName}` },
     description: dict.meta.description,
+    // Temporary preview: keep it out of search engines.
+    robots: { index: false, follow: false },
   };
 }
 

@@ -18,7 +18,7 @@ function gallery(label: string, count = 9) {
   return Array.from({ length: count }, (_, i) => ph(600, 400, `${label} ${i + 1}`));
 }
 
-export const images = {
+const files = {
   brand: {
     /** Header, footer and Vision 2030 logo (transparent PNG). Update width/height if you swap the file. */
     logo: { src: "/images/logo.png", width: 1108, height: 628 },
@@ -307,3 +307,17 @@ export const images = {
     ],
   },
 } as const;
+
+/** Puts the site's sub-folder (e.g. "/zadjan") in front of every file in /public. */
+function withBasePath<T>(value: T): T {
+  if (typeof value === "string") {
+    return (value.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${value}` : value) as T;
+  }
+  if (Array.isArray(value)) return value.map(withBasePath) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withBasePath(item)])) as T;
+  }
+  return value;
+}
+
+export const images = withBasePath(files);

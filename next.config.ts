@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
 
+// Static export for GitHub Pages: the site is served from https://<user>.github.io/zadjan/
+const basePath = "/zadjan";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  images: {
-    qualities: [75],
-    // Placeholder images (see src/config/images.ts). Remove once real images are in /public.
-    remotePatterns: [{ protocol: "https", hostname: "placehold.co", pathname: "/**" }],
-  },
+  output: "export",
+  basePath,
+  // Each page becomes <path>/index.html, which GitHub Pages serves directly.
+  trailingSlash: true,
+  // There is no image server on GitHub Pages.
+  images: { unoptimized: true },
+  // For addresses that Next.js does not prefix itself (public files, plain links).
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   turbopack: {
     rules: {
       "*.css": {
