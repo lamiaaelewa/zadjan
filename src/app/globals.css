@@ -1,26 +1,115 @@
 @import "tailwindcss";
+@source "../app";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand: #f5a23a;
+  --color-brand-dark: #e08a1e;
+  --color-brand-text: #d9844a;
+  --color-nav-active: #f7c948;
+  --color-navy: #1d3557;
+  --color-card-dark: #1f2a30;
+  --color-footer-bar: #0b1a24;
+  --color-profile-brown: #5c3d2a;
+  --color-whatsapp: #4dc247;
+
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-condensed: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #222;
+  font-family: var(--font-serif);
+}
+
+/* Dashed rule used beside section eyebrows ("---- OUR SERVICES ----") */
+.dash-rule {
+  display: block;
+  height: 0;
+  border-top: 1px dashed currentColor;
+}
+
+/* ---------- Motion ---------- */
+
+/* Hero entrance: plain CSS, so it runs without JavaScript and always ends visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Page transitions (View Transitions API; browsers without it simply switch pages). */
+::view-transition-old(.page) {
+  animation: page-out 0.2s ease both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+/* The header stays put while the page changes. */
+::view-transition-group(site-header) {
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- Arabic ---------- */
+html[lang="ar"] {
+  --font-serif: var(--font-arabic), Tahoma, sans-serif;
+  --font-display: var(--font-arabic), Tahoma, sans-serif;
+  --font-condensed: var(--font-arabic), Tahoma, sans-serif;
+  --font-sans: var(--font-arabic), Tahoma, sans-serif;
+}
+/* Letter spacing breaks the joins between Arabic letters. */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+/* Arabic letters need taller lines in large headings. */
+html[lang="ar"] h1 {
+  line-height: 1.4;
+}
+
+/* Elements waiting to slide in from the side must not make the page scroll sideways. */
+main {
+  overflow-x: clip;
 }
