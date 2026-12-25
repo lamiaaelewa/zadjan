@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
 export default function config(phase: string): NextConfig {
   // The build is a static export. A static export cannot redirect, so this is left
   // off in development, where "/" has to lead to the English home page.
-  // (On Netlify, the redirect in netlify.toml does that.)
+  // (On Cloudflare Pages, public/_redirects does that.)
   if (phase !== PHASE_DEVELOPMENT_SERVER) return { ...nextConfig, output: "export" };
 
   return {

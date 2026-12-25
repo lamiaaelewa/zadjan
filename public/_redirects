@@ -1,0 +1,2 @@
+# "/" has no page of its own: send visitors to the English home page.
+/ /en/ 302
