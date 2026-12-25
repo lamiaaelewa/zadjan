@@ -1,7 +1,7 @@
 /**
  * ALL images used on the site live here.
  *
- * Right now every entry is a placeholder from placehold.co.
+ * Entries built with ph() are still placeholders from placehold.co.
  * To use a real image:
  *   1. Put the file in /public/images (e.g. /public/images/hero.jpg)
  *   2. Replace the value below with its path, e.g. "/images/hero.jpg"
@@ -13,12 +13,7 @@ function ph(width: number, height: number, label: string, bg = "2b2f33", fg = "f
   return `https://placehold.co/${width}x${height}/${bg}/${fg}/png?text=${encodeURIComponent(label)}`;
 }
 
-/** Numbered placeholders for a gallery. */
-function gallery(label: string, count = 9) {
-  return Array.from({ length: count }, (_, i) => ph(600, 400, `${label} ${i + 1}`));
-}
-
-const files = {
+export const images = {
   brand: {
     /** Header, footer and Vision 2030 logo (transparent PNG). Update width/height if you swap the file. */
     logo: { src: "/images/logo.png", width: 1108, height: 628 },
@@ -77,14 +72,16 @@ const files = {
     gallery: Array.from({ length: 81 }, (_, i) => `/images/projects/${String(i + 1).padStart(3, "0")}.jpg`),
   },
 
-  /** Home Foundation galleries, one list per tab (public/images/projects/001.jpg ... 277.jpg). */
+  /** Home Foundation galleries, one list per tab. */
   homeFoundation: {
-    bedrooms: gallery("Bedroom"),
-    wardrobes: gallery("Wardrobe", 12),
-    livingRoom: gallery("Living Room", 11),
-    guestCouncil: gallery("Majlis", 6),
-    woodwork: gallery("Woodwork", 10),
-    woodenDoors: gallery("Wooden Door"),
+    bedrooms: Array.from({ length: 9 }, (_, i) => `/images/bedrooms/bedroom-${i + 1}.jpg`),
+    wardrobes: [
+      "jpg", "jpg", "jpg", "webp", "webp", "webp", "webp", "jpg", "jpg", "webp", "webp", "webp",
+    ].map((type, i) => `/images/wardrobes/wardrobe-${i + 1}.${type}`),
+    livingRoom: Array.from({ length: 11 }, (_, i) => `/images/living-room/living-room-${i + 1}.jpg`),
+    guestCouncil: Array.from({ length: 6 }, (_, i) => `/images/guest-council/guest-council-${i + 1}.jpg`),
+    woodwork: Array.from({ length: 10 }, (_, i) => `/images/woodwork/woodwork-${i + 1}.${i === 8 ? "webp" : "jpg"}`),
+    woodenDoors: Array.from({ length: 9 }, (_, i) => `/images/wooden-doors/wooden-door-${i + 1}.jpg`),
   },
 
   /** "Why Choose Us" section background (shown darkened). ~1920x1200 */
@@ -307,17 +304,3 @@ const files = {
     ],
   },
 } as const;
-
-/** Puts the site's sub-folder (e.g. "/zadjan") in front of every file in /public. */
-function withBasePath<T>(value: T): T {
-  if (typeof value === "string") {
-    return (value.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${value}` : value) as T;
-  }
-  if (Array.isArray(value)) return value.map(withBasePath) as T;
-  if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withBasePath(item)])) as T;
-  }
-  return value;
-}
-
-export const images = withBasePath(files);

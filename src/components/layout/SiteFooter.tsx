@@ -10,6 +10,7 @@ import {
   FaLocationDot,
   FaChevronRight,
 } from "react-icons/fa6";
+import { CopyrightYear } from "@/components/layout/CopyrightYear";
 import { Reveal } from "@/components/motion/Reveal";
 import { images } from "@/config/images";
 import { site } from "@/config/site";
@@ -28,6 +29,8 @@ const serviceLinks: RouteKey[] = ["services", "services", "services", "homeFound
 const infoLinks: RouteKey[] = ["home", "about", "services", "projects", "homeFoundation", "contact"];
 
 export function SiteFooter({ t, lang, logoAlt }: { t: Dictionary["footer"]; lang: string; logoAlt: string }) {
+  const [beforeYear, afterYear] = t.copyright.split("{year}");
+
   return (
     <footer className="border-t-2 border-neutral-400 bg-black font-serif text-white">
       <div className="mx-auto grid max-w-[1170px] gap-10 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[290px_1fr_200px_285px] lg:gap-8">
@@ -104,9 +107,18 @@ export function SiteFooter({ t, lang, logoAlt }: { t: Dictionary["footer"]; lang
       </div>
 
       <div className="bg-footer-bar">
-        <p className="mx-auto max-w-[1170px] px-4 py-2.5 text-[15px] font-bold">
-          {t.copyright.replace("{year}", String(site.copyrightYear))}
-        </p>
+        {/* Phones: centred, with side room that the floating WhatsApp button cannot reach into. */}
+        <div className="mx-auto flex max-w-[1170px] flex-col items-center gap-1 px-20 py-2.5 text-center text-[15px] sm:flex-row sm:justify-between sm:gap-4 sm:px-4 sm:text-start">
+          <p className="font-bold">
+            {beforeYear}
+            <CopyrightYear buildYear={new Date().getFullYear()} />
+            {afterYear}
+          </p>
+          {/* The company that made the website. */}
+          <span lang="en" className="shrink-0 font-semibold tracking-[0.15em]! text-white transition-colors hover:text-brand">
+            lacura
+          </span>
+        </div>
       </div>
     </footer>
   );

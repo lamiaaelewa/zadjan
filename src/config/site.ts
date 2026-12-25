@@ -18,7 +18,6 @@ export const site = {
   /** Office location map shown under the contact form on the solution pages. */
   officeMapEmbedUrl:
     "https://maps.google.com/maps?q=Ahmad%20Ibn%20Abdul%20Samad%2C%20As%20Sulay%2C%20Riyadh%2014265&t=m&z=11&output=embed",
-  copyrightYear: 2026,
   social: {
     twitter: "#",
     instagram: "#",

@@ -1,17 +1,11 @@
 import type { NextConfig } from "next";
-
-// Static export for GitHub Pages: the site is served from https://<user>.github.io/zadjan/
-const basePath = "/zadjan";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath,
-  // Each page becomes <path>/index.html, which GitHub Pages serves directly.
+  // Each page becomes <path>/index.html, which a static host serves directly.
   trailingSlash: true,
-  // There is no image server on GitHub Pages.
+  // A static site has no image server.
   images: { unoptimized: true },
-  // For addresses that Next.js does not prefix itself (public files, plain links).
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   turbopack: {
     rules: {
       "*.css": {
@@ -22,4 +16,16 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  // The build is a static export. A static export cannot redirect, so this is left
+  // off in development, where "/" has to lead to the English home page.
+  // (On Netlify, the redirect in netlify.toml does that.)
+  if (phase !== PHASE_DEVELOPMENT_SERVER) return { ...nextConfig, output: "export" };
+
+  return {
+    ...nextConfig,
+    async redirects() {
+      return [{ source: "/", destination: "/en/", permanent: false }];
+    },
+  };
+}
